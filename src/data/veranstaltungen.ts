@@ -14,7 +14,8 @@ export const veranstaltungen: Veranstaltung[] = Object.values(
   veranstaltungModules
 ).sort((a, b) => {
   const dateCompare = a.datum.localeCompare(b.datum);
-  return dateCompare || a.uhrzeit.localeCompare(b.uhrzeit);
+  // Events without a known time sort after the timed ones of that day.
+  return dateCompare || (a.uhrzeit ?? "~").localeCompare(b.uhrzeit ?? "~");
 });
 
 /**

@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import { vereine } from "@/data/vereine";
 import { veranstaltungen } from "@/data/veranstaltungen";
-import { istKommend, monatKurz, tagLabel } from "@/lib/veranstaltung";
+import { istKommend, monatKurz, tagLabel, uhrzeitLabel } from "@/lib/veranstaltung";
 import heroBg from "@/assets/hero-besigheim.jpg";
 
 const quickLinks = [
@@ -179,7 +179,7 @@ export default function Index() {
                         {e.titel}
                       </h4>
                       <p className="text-xs text-muted-foreground mt-2 uppercase tracking-wider">
-                        {e.uhrzeit} · {e.ort}
+                        {uhrzeitLabel(e)} · {e.ort}
                       </p>
                       {e.wiederholung && (
                         <p className="text-xs text-muted-foreground mt-1">{e.wiederholung}</p>

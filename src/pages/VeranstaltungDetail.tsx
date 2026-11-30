@@ -8,7 +8,7 @@ import Fliesstext from "@/components/Fliesstext";
 import VeranstaltungsBild from "@/components/VeranstaltungsBild";
 import { veranstaltungen } from "@/data/veranstaltungen";
 import { vereine } from "@/data/vereine";
-import { datumLabel, istKommend } from "@/lib/veranstaltung";
+import { datumLabel, istKommend, uhrzeitLabel } from "@/lib/veranstaltung";
 
 /** mailto:/https: link for a contact field that holds either an address or a URL. */
 function kontaktHref(kontakt: string): string | undefined {
@@ -64,7 +64,7 @@ export default function VeranstaltungDetail() {
             </div>
             <div className="flex items-start gap-2 text-muted-foreground">
               <Clock className="h-4 w-4 text-primary mt-0.5 shrink-0" />
-              {veranstaltung.uhrzeit} Uhr
+              {uhrzeitLabel(veranstaltung)}
             </div>
             {veranstaltung.wiederholung && (
               <div className="flex items-start gap-2 text-muted-foreground">

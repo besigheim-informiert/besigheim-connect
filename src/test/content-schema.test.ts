@@ -23,6 +23,12 @@ describe("buildRecordId", () => {
     ).toBe("2026-10-07-09-30-stricken-und-hakeln");
   });
 
+  it("leaves the time out of the id while it is not known yet", () => {
+    expect(buildRecordId("veranstaltung", { datum: "2027-06-19", titel: "Kirchenkonzert" })).toBe(
+      "2027-06-19-kirchenkonzert",
+    );
+  });
+
   it("uses the name for clubs", () => {
     expect(buildRecordId("verein", { name: "SpVgg Besigheim" })).toBe("spvgg-besigheim");
   });
@@ -51,6 +57,15 @@ describe("validateRecord", () => {
       expect(result.record).toEqual({ ...gueltig, wiederholung: "Jeden Mittwoch" });
       expect(result.record).not.toHaveProperty("vereinId");
       expect(result.record).not.toHaveProperty("enddatum");
+    }
+  });
+
+  it("accepts an event without a start time", () => {
+    const { uhrzeit: _uhrzeit, ...ohneUhrzeit } = gueltig;
+    const result = validateRecord("veranstaltung", { ...ohneUhrzeit, uhrzeit: "" });
+    expect(result.ok).toBe(true);
+    if (result.ok) {
+      expect(result.record).not.toHaveProperty("uhrzeit");
     }
   });
 

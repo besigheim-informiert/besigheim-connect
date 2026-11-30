@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import Layout from "@/components/Layout";
 import { netzwerktreffen } from "@/data/veranstaltungen";
 import VeranstaltungsBild from "@/components/VeranstaltungsBild";
-import { datumLabel, istKommend, monatKurz, tagLabel } from "@/lib/veranstaltung";
+import { datumLabel, istKommend, monatKurz, tagLabel, uhrzeitLabel } from "@/lib/veranstaltung";
 import flohmarkt from "@/assets/nwq-flohmarkt.jpg";
 import workshop from "@/assets/nwq-workshop.jpg";
 import altstadt from "@/assets/nwq-altstadt.jpg";
@@ -159,7 +159,7 @@ export default function NetzwerkQuartier() {
                       {e.titel}
                     </h3>
                     <p className="text-sm text-muted-foreground mt-2 leading-relaxed">
-                      {datumLabel(e)}, {e.uhrzeit} Uhr
+                      {datumLabel(e)}, {uhrzeitLabel(e)}
                     </p>
                     <p className="text-sm text-muted-foreground leading-relaxed">{e.ort}</p>
                   </div>
