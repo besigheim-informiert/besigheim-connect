@@ -1,6 +1,18 @@
 import { describe, it, expect } from "vitest";
 import { istNetzwerktreffen, kategorien, veranstaltungen } from "@/data/veranstaltungen";
-import { datumLabel, isoTag, istKommend, laeuftAm, tagLabel, terminTage, uhrzeitLabel } from "@/lib/veranstaltung";
+import {
+  datumLabel,
+  entfernungLabel,
+  isoTag,
+  istKommend,
+  laeuftAm,
+  passtZumOrt,
+  tagLabel,
+  terminTage,
+  uhrzeitLabel,
+} from "@/lib/veranstaltung";
+import { vereine } from "@/data/vereine";
+import { entfernungKm, isGemeinde } from "@/shared/gemeinden";
 import type { Veranstaltung } from "@/shared/content-schema";
 
 const basis: Veranstaltung = {
@@ -130,5 +142,47 @@ describe("uhrzeitLabel", () => {
 
   it("zeigt \"Uhrzeit folgt\", solange keine Uhrzeit bekannt ist", () => {
     expect(uhrzeitLabel({})).toBe("Uhrzeit folgt");
+  });
+});
+
+describe("Ortsfilter", () => {
+  it("misst die Luftlinie ab Besigheim", () => {
+    expect(entfernungKm("Besigheim")).toBe(0);
+    expect(entfernungKm("Löchgau")).toBeGreaterThanOrEqual(2);
+    expect(entfernungKm("Löchgau")).toBeLessThanOrEqual(5);
+    expect(entfernungKm("Ludwigsburg")).toBeGreaterThan(10);
+  });
+
+  it("zeigt bei \"Alle Orte\" auch Termine ohne Gemeinde", () => {
+    expect(passtZumOrt({}, null)).toBe(true);
+    expect(passtZumOrt({}, "besigheim")).toBe(false);
+    expect(passtZumOrt({}, 20)).toBe(false);
+  });
+
+  it("trennt Besigheim von der Umgebung", () => {
+    expect(passtZumOrt({ gemeinde: "Besigheim" }, "besigheim")).toBe(true);
+    expect(passtZumOrt({ gemeinde: "Löchgau" }, "besigheim")).toBe(false);
+    expect(passtZumOrt({ gemeinde: "Löchgau" }, 5)).toBe(true);
+    expect(passtZumOrt({ gemeinde: "Besigheim" }, 5)).toBe(true);
+    expect(passtZumOrt({ gemeinde: "Ludwigsburg" }, 5)).toBe(false);
+  });
+
+  it("nennt die Entfernung nur außerhalb von Besigheim", () => {
+    expect(entfernungLabel({ gemeinde: "Besigheim" })).toBeUndefined();
+    expect(entfernungLabel({})).toBeUndefined();
+    expect(entfernungLabel({ gemeinde: "Löchgau" })).toMatch(/^ca\. \d+ km von Besigheim$/);
+  });
+});
+
+describe("Inhalte der Veranstaltungen", () => {
+  const vereinsIds = new Set(vereine.map((v) => v.id));
+
+  it.each(veranstaltungen.map((e) => [e.id, e] as const))("%s hat eine bekannte Gemeinde", (_id, e) => {
+    if (e.gemeinde !== undefined) expect(isGemeinde(e.gemeinde)).toBe(true);
+  });
+
+  it.each(veranstaltungen.map((e) => [e.id, e] as const))("%s verlinkt nur auf vorhandene Vereine", (_id, e) => {
+    if (e.vereinId !== undefined) expect(vereinsIds.has(e.vereinId)).toBe(true);
+    expect(e.vereinName.trim()).not.toBe("");
   });
 });
