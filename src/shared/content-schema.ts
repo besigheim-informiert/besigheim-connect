@@ -102,7 +102,8 @@ export interface Veranstaltung {
   beschreibung: string;
   datum: string; // ISO YYYY-MM-DD - start (or only) day
   enddatum?: string; // ISO YYYY-MM-DD - last day for multi-day events; omit for single-day
-  uhrzeit: string; // HH:mm
+  /** HH:mm. Omit while the start time is not known yet ("Uhrzeit folgt"). */
+  uhrzeit?: string;
   /**
    * Free-text recurrence rhythm for series events, e.g. "Jeden Donnerstag
    * außerhalb der Ferien". `datum` then holds the next occurrence. Omit for
@@ -223,7 +224,7 @@ export const contentFields: Record<ContentType, readonly FieldDef[]> = {
     },
     { name: "datum", label: "Datum", kind: "date", required: true },
     { name: "enddatum", label: "Enddatum", kind: "date", required: false },
-    { name: "uhrzeit", label: "Uhrzeit", kind: "time", required: true },
+    { name: "uhrzeit", label: "Uhrzeit", kind: "time", required: false },
     {
       name: "wiederholung",
       label: "Wiederholung",
@@ -432,7 +433,8 @@ export function buildRecordId(
   if (type === "veranstaltung") {
     const datum = String(record.datum ?? "");
     const uhrzeit = String(record.uhrzeit ?? "").replace(":", "-");
-    return `${datum}-${uhrzeit}-${slugify(String(record.titel ?? ""))}`;
+    const titel = slugify(String(record.titel ?? ""));
+    return uhrzeit ? `${datum}-${uhrzeit}-${titel}` : `${datum}-${titel}`;
   }
   const label = String(record.titel ?? record.name ?? "");
   return slugify(label);

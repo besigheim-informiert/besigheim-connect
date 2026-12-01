@@ -7,7 +7,7 @@ import Layout from "@/components/Layout";
 import VereinsLogo from "@/components/VereinsLogo";
 import { vereine } from "@/data/vereine";
 import { veranstaltungen } from "@/data/veranstaltungen";
-import { monatKurz, tagLabel } from "@/lib/veranstaltung";
+import { monatKurz, tagLabel, uhrzeitLabel } from "@/lib/veranstaltung";
 
 export default function VereinDetail() {
   const { id } = useParams<{ id: string }>();
@@ -103,7 +103,7 @@ export default function VereinDetail() {
                       </div>
                       <div>
                         <h3 className="font-medium text-foreground">{e.titel}</h3>
-                        <p className="text-xs text-muted-foreground">{e.uhrzeit} Uhr · {e.ort}</p>
+                        <p className="text-xs text-muted-foreground">{uhrzeitLabel(e)} · {e.ort}</p>
                         {e.wiederholung && (
                           <p className="text-xs text-muted-foreground">{e.wiederholung}</p>
                         )}

@@ -17,7 +17,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { toast } from "@/hooks/use-toast";
 import { useDeleteVeranstaltung, useMe, useVeranstaltungen } from "@/lib/admin-api";
-import { datumLabel, istKommend } from "@/lib/veranstaltung";
+import { datumLabel, istKommend, uhrzeitLabel } from "@/lib/veranstaltung";
 import type { Veranstaltung } from "@/shared/content-schema";
 
 export default function AdminVeranstaltungen() {
@@ -82,7 +82,7 @@ function Liste() {
                   {!istKommend(e) && <Badge variant="outline">Vergangen</Badge>}
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  {datumLabel(e)} · {e.uhrzeit} Uhr · {e.ort}
+                  {datumLabel(e)} · {uhrzeitLabel(e)} · {e.ort}
                 </p>
                 {e.wiederholung && <p className="text-xs text-muted-foreground">{e.wiederholung}</p>}
               </div>

@@ -8,7 +8,7 @@ import Layout from "@/components/Layout";
 import VeranstaltungsKalender from "@/components/VeranstaltungsKalender";
 import VeranstaltungsBild, { bildFormat } from "@/components/VeranstaltungsBild";
 import { kategorien, veranstaltungen } from "@/data/veranstaltungen";
-import { datumLabel, istKommend, laeuftAm, monatLang, tagLabel } from "@/lib/veranstaltung";
+import { datumLabel, istKommend, laeuftAm, monatLang, tagLabel, uhrzeitLabel } from "@/lib/veranstaltung";
 import { cn } from "@/lib/utils";
 
 export default function Veranstaltungen() {
@@ -135,7 +135,7 @@ export default function Veranstaltungen() {
                       </p>
                       <div className="text-xs text-muted-foreground mt-3 flex flex-wrap gap-x-3 gap-y-1">
                         <span>
-                          {datumLabel(e)}, {e.uhrzeit} Uhr
+                          {datumLabel(e)}, {uhrzeitLabel(e)}
                         </span>
                         {e.wiederholung && (
                           <span className="inline-flex items-center gap-1">

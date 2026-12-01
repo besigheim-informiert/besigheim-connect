@@ -97,3 +97,8 @@ export function datumLabel(e: DateRange): string {
   const end = alsDatum(e.enddatum as string).toLocaleDateString("de-DE", format);
   return `${start} bis ${end}`;
 }
+
+/** Start time label, e.g. "19:00 Uhr", or "Uhrzeit folgt" while it is not known yet. */
+export function uhrzeitLabel(e: Pick<Veranstaltung, "uhrzeit">): string {
+  return e.uhrzeit ? `${e.uhrzeit} Uhr` : "Uhrzeit folgt";
+}
