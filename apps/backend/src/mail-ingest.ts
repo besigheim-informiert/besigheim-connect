@@ -13,6 +13,7 @@ import {
   type ContentType,
   ingestRequiredFields as documentRequirements,
 } from "../../../src/shared/content-schema";
+import { gemeindeValues } from "../../../src/shared/gemeinden";
 
 /**
  * Mail ingest: SES -> S3 -> here. The AI extraction is only a *proposal*:
@@ -162,6 +163,7 @@ async function extractDocument(email: unknown): Promise<ParsedDocument> {
             "Datumswerte muessen ISO-Format YYYY-MM-DD haben. Uhrzeiten muessen HH:mm sein.",
             "Bei veranstaltung ist datum der erste Tag. Geht die Veranstaltung ueber mehrere Tage, setze zusaetzlich das optionale Feld enddatum auf den letzten Tag; bei eintaegigen Veranstaltungen lass enddatum weg.",
             "Wiederholt sich eine veranstaltung regelmaessig, beschreibe den Rhythmus im optionalen Feld wiederholung (zum Beispiel 'Jeden Donnerstag ausserhalb der Ferien') und setze datum auf den naechsten Termin; bei einmaligen Veranstaltungen lass wiederholung weg.",
+            `Setze bei veranstaltung das optionale Feld gemeinde auf den Ort der Veranstaltung, wenn er einer dieser Gemeinden entspricht: ${gemeindeValues.join(", ")}. Stadtteile wie Ottmarsheim gehoeren zu Besigheim. Liegt der Ort woanders, lass gemeinde weg.`,
             "Falls Pflichtfelder fehlen, liste sie in missingFields. Erfinde keine Daten.",
             "Das Feld document enthaelt nur Daten des erkannten Typs.",
           ].join(" "),

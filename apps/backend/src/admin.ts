@@ -490,7 +490,20 @@ async function approveReviewItem(
   const record = validation.record;
   delete record.id;
 
-  if (type === "veranstaltung" || type === "engagement") {
+  const externerVeranstalter =
+    type === "veranstaltung" && !document.vereinId && typeof document.vereinName === "string"
+      ? document.vereinName.trim()
+      : "";
+
+  if (type === "veranstaltung" && !document.vereinId) {
+    // Organiser from outside Besigheim without a club page: keep only the name.
+    if (!externerVeranstalter) {
+      throw new HttpError(400, "Bitte prüfen Sie die markierten Felder.", {
+        vereinId: "Bitte einen Verein auswählen oder einen externen Veranstalter angeben.",
+      });
+    }
+    record.vereinName = externerVeranstalter;
+  } else if (type === "veranstaltung" || type === "engagement") {
     const vereinId = document.vereinId;
     if (!isSlug(vereinId)) {
       throw new HttpError(400, "Bitte prüfen Sie die markierten Felder.", {
@@ -674,7 +687,7 @@ async function uniqueId(
 const keyOrder: Record<ContentType, readonly string[]> = {
   barrierefreiheit: ["id", "name", "kategorie", "facharzt", "strasse", "telefon", "zugang", "sehbehinderung", "wc", "parkplatz"],
   engagement: ["id", "titel", "beschreibung", "vereinId", "vereinName", "art", "kontakt"],
-  veranstaltung: ["id", "titel", "beschreibung", "datum", "enddatum", "uhrzeit", "wiederholung", "ort", "vereinId", "vereinName", "kategorie", "kontakt", "bild", "bildAlt"],
+  veranstaltung: ["id", "titel", "beschreibung", "datum", "enddatum", "uhrzeit", "wiederholung", "ort", "gemeinde", "vereinId", "vereinName", "kategorie", "kontakt", "bild", "bildAlt"],
   verein: ["id", "name", "kurzbeschreibung", "beschreibung", "kategorie", "zielgruppe", "angebote", "ansprechpartner", "email", "telefon", "website", "adresse", "logo"],
 };
 
