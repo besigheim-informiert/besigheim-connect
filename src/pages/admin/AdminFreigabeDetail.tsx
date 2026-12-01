@@ -5,6 +5,7 @@ import AdminShell from "@/components/admin/AdminShell";
 import ContentForm, { toFormValues, type FormValues } from "@/components/admin/ContentForm";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/hooks/use-toast";
@@ -29,6 +30,9 @@ const typLabels: Record<ContentType, string> = {
 const selectClass =
   "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50";
 
+/** Select value for "external organiser" - not a valid club slug, so it can't clash. */
+const EXTERN = "__extern__";
+
 export default function AdminFreigabeDetail() {
   const { id } = useParams<{ id: string }>();
   return (
@@ -45,6 +49,9 @@ function Detail({ id }: { id: string }) {
   const [type, setType] = useState<ContentType>("veranstaltung");
   const [values, setValues] = useState<FormValues>({});
   const [vereinId, setVereinId] = useState("");
+  // Events of organisers from outside Besigheim have no club page: then only a name is stored.
+  const [extern, setExtern] = useState(false);
+  const [veranstalter, setVeranstalter] = useState("");
   const [grund, setGrund] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -54,12 +61,17 @@ function Detail({ id }: { id: string }) {
     setType(typ);
     setValues(toFormValues(eintrag.data.document, contentFields[typ]));
     setVereinId(typeof eintrag.data.document.vereinId === "string" ? eintrag.data.document.vereinId : "");
+    setVeranstalter(typeof eintrag.data.document.vereinName === "string" ? eintrag.data.document.vereinName : "");
+    setExtern(false);
   }, [eintrag.data]);
 
   const fields = contentFields[type];
   const brauchtVerein = type === "veranstaltung" || type === "engagement";
+  const externMoeglich = type === "veranstaltung";
+  const istExtern = externMoeglich && extern;
 
   function document(): Record<string, unknown> {
+    if (istExtern) return { ...values, vereinId: "", vereinName: veranstalter.trim() };
     return brauchtVerein ? { ...values, vereinId } : { ...values };
   }
 
@@ -74,7 +86,8 @@ function Detail({ id }: { id: string }) {
     event.preventDefault();
     const validation = validateRecord(type, values);
     const fehler = validation.ok === false ? { ...validation.errors } : {};
-    if (brauchtVerein && !vereinId) fehler.vereinId = "Bitte einen Verein auswählen.";
+    if (istExtern && !veranstalter.trim()) fehler.vereinName = "Bitte den Veranstalter angeben.";
+    else if (brauchtVerein && !istExtern && !vereinId) fehler.vereinId = "Bitte einen Verein auswählen.";
     if (Object.keys(fehler).length > 0) {
       setErrors(fehler);
       return;
@@ -150,10 +163,14 @@ function Detail({ id }: { id: string }) {
           <select
             id="feld-vereinId"
             className={selectClass}
-            value={vereinId}
+            value={istExtern ? EXTERN : vereinId}
             disabled={erledigt}
             aria-invalid={errors.vereinId ? true : undefined}
-            onChange={(e) => setVereinId(e.target.value)}
+            onChange={(e) => {
+              const neu = e.target.value;
+              setExtern(neu === EXTERN);
+              setVereinId(neu === EXTERN ? "" : neu);
+            }}
           >
             <option value="">Bitte wählen</option>
             {vereine.map((v) => (
@@ -161,8 +178,28 @@ function Detail({ id }: { id: string }) {
                 {v.name}
               </option>
             ))}
+            {externMoeglich && <option value={EXTERN}>Externer Veranstalter (ohne Vereinsseite)</option>}
           </select>
           {errors.vereinId && <p className="text-sm text-destructive">{errors.vereinId}</p>}
+        </div>
+      )}
+
+      {istExtern && (
+        <div className="grid gap-1.5">
+          <Label htmlFor="feld-veranstalter">
+            Veranstalter <span className="text-destructive">*</span>
+          </Label>
+          <Input
+            id="feld-veranstalter"
+            value={veranstalter}
+            disabled={erledigt}
+            aria-invalid={errors.vereinName ? true : undefined}
+            onChange={(e) => setVeranstalter(e.target.value)}
+          />
+          <p className="text-sm text-muted-foreground">
+            Für Veranstalter außerhalb von Besigheim: Der Termin erscheint ohne Link auf eine Vereinsseite.
+          </p>
+          {errors.vereinName && <p className="text-sm text-destructive">{errors.vereinName}</p>}
         </div>
       )}
 

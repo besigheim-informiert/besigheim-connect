@@ -12,6 +12,8 @@
  * cleanly under the backend's `strict: true`.
  */
 
+import { gemeindeValues, type Gemeinde } from "./gemeinden";
+
 export const contentTypes = [
   "verein",
   "veranstaltung",
@@ -111,7 +113,18 @@ export interface Veranstaltung {
    */
   wiederholung?: string;
   ort: string;
-  vereinId: string;
+  /**
+   * Town the event takes place in, for the "in / um Besigheim" filter. Omit
+   * for events outside the region (e.g. a club trip); those only show up
+   * under "Alle Orte".
+   */
+  gemeinde?: Gemeinde;
+  /**
+   * Club page the event links to. Omit for organisers from outside Besigheim
+   * that have no club page - `vereinName` then holds the organiser's name.
+   */
+  vereinId?: string;
+  /** Name of the organising club, or of the external organiser. */
   vereinName: string;
   kategorie: string;
   kontakt?: string;
@@ -232,12 +245,19 @@ export const contentFields: Record<ContentType, readonly FieldDef[]> = {
       required: false,
     },
     { name: "ort", label: "Ort", kind: "text", required: true },
+    {
+      name: "gemeinde",
+      label: "Gemeinde",
+      kind: "select",
+      required: false,
+      options: gemeindeValues,
+    },
     { name: "kategorie", label: "Kategorie", kind: "text", required: true },
     { name: "kontakt", label: "Kontakt", kind: "text", required: false },
     { name: "bild", label: "Bild", kind: "image", required: false },
     { name: "bildAlt", label: "Bildbeschreibung", kind: "text", required: false },
-    { name: "vereinId", label: "Verein-ID", kind: "text", required: true },
-    { name: "vereinName", label: "Vereinsname", kind: "text", required: true },
+    { name: "vereinId", label: "Verein-ID", kind: "text", required: false },
+    { name: "vereinName", label: "Veranstalter", kind: "text", required: true },
   ],
   engagement: [
     { name: "titel", label: "Titel", kind: "text", required: true },

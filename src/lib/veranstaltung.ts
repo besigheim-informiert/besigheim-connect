@@ -1,4 +1,5 @@
 import type { Veranstaltung } from "@/shared/content-schema";
+import { entfernungKm, HEIMATGEMEINDE, isGemeinde } from "@/shared/gemeinden";
 
 type DateRange = Pick<Veranstaltung, "datum" | "enddatum">;
 
@@ -101,4 +102,26 @@ export function datumLabel(e: DateRange): string {
 /** Start time label, e.g. "19:00 Uhr", or "Uhrzeit folgt" while it is not known yet. */
 export function uhrzeitLabel(e: Pick<Veranstaltung, "uhrzeit">): string {
   return e.uhrzeit ? `${e.uhrzeit} Uhr` : "Uhrzeit folgt";
+}
+
+/**
+ * Location filter of the events calendar: "besigheim" keeps only events in
+ * Besigheim (incl. its districts), a number keeps events up to that many km
+ * away. `null` means "Alle Orte" and also keeps events without a `gemeinde`.
+ */
+export type OrtsFilter = "besigheim" | number | null;
+
+export const umkreisOptionen = [5, 10, 20] as const;
+
+export function passtZumOrt(e: Pick<Veranstaltung, "gemeinde">, filter: OrtsFilter): boolean {
+  if (filter === null) return true;
+  if (!e.gemeinde || !isGemeinde(e.gemeinde)) return false;
+  if (filter === "besigheim") return e.gemeinde === HEIMATGEMEINDE;
+  return entfernungKm(e.gemeinde) <= filter;
+}
+
+/** "ca. 3 km von Besigheim" for events around Besigheim; undefined in Besigheim or without a town. */
+export function entfernungLabel(e: Pick<Veranstaltung, "gemeinde">): string | undefined {
+  if (!e.gemeinde || !isGemeinde(e.gemeinde) || e.gemeinde === HEIMATGEMEINDE) return undefined;
+  return `ca. ${entfernungKm(e.gemeinde)} km von Besigheim`;
 }
