@@ -1,0 +1,16 @@
+{
+  "id": "mcb-besigheim",
+  "name": "Marketing Concept Besigheim e.V. (MCB)",
+  "kurzbeschreibung": "Zusammenschluss Besigheimer Händler und Gewerbetreibender, der Märkte und Feste in der Innenstadt organisiert.",
+  "beschreibung": "Der Marketing Concept Besigheim e.V. (MCB) belebt die Besigheimer Innenstadt mit Märkten und Festen im Jahreslauf, darunter der Ostermarkt, das Weinfest „Gläsle im Sträßle“, der Stadtflohmarkt, die Feier-Abend-Märkte „Schwätzle im Gässle“ und der Weihnachtsmarkt.",
+  "kategorie": "Kultur",
+  "zielgruppe": "Bürgerinnen und Bürger, Gäste und Gewerbetreibende in Besigheim",
+  "angebote": [
+    "Ostermarkt",
+    "Gläsle im Sträßle",
+    "Stadtflohmarkt",
+    "Feier-Abend-Märkte",
+    "Weihnachtsmarkt"
+  ],
+  "website": "https://www.mcb-besigheim.de/"
+}
