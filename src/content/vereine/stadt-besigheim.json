@@ -1,0 +1,17 @@
+{
+  "id": "stadt-besigheim",
+  "name": "Stadt Besigheim",
+  "kurzbeschreibung": "Stadtverwaltung Besigheim mit Bürgerinfo im Rathaus, Stadtführungen und städtischen Festen wie dem Winzerfest.",
+  "beschreibung": "Die Stadt Besigheim richtet gemeinsam mit Vereinen und Partnern städtische Veranstaltungen aus, etwa das Besigheimer Winzerfest. Über die Bürgerinfo im Rathaus können Stadt- und Kostümführungen gebucht werden.",
+  "kategorie": "Kultur",
+  "zielgruppe": "Bürgerinnen, Bürger und Gäste der Stadt",
+  "angebote": [
+    "Stadt- und Kostümführungen",
+    "Winzerfest",
+    "Bürgerinfo im Rathaus"
+  ],
+  "adresse": "Marktplatz 12, 74354 Besigheim",
+  "email": "stadtverwaltung@besigheim.de",
+  "telefon": "07143 8078-0",
+  "website": "https://www.besigheim.de/"
+}
