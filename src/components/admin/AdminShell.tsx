@@ -22,6 +22,10 @@ import { useMe } from "@/lib/admin-api";
  */
 export default function AdminShell({ title, children }: { title: string; children: React.ReactNode }) {
   const clerkConfigured = Boolean(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
+  const location = useLocation();
+  // Without an explicit target Clerk sends the user to "/" after signing in.
+  // Stay on the admin page the sign-in was started from instead.
+  const afterSignInUrl = `${location.pathname}${location.search}`;
 
   return (
     <Layout>
@@ -52,7 +56,11 @@ export default function AdminShell({ title, children }: { title: string; childre
                     </p>
                   </div>
                   {/* No sign-up link: accounts are invitation-only (enforced in the Clerk dashboard). */}
-                  <SignIn routing="hash" appearance={{ elements: { footerAction: { display: "none" } } }} />
+                  <SignIn
+                    routing="hash"
+                    forceRedirectUrl={afterSignInUrl}
+                    appearance={{ elements: { footerAction: { display: "none" } } }}
+                  />
                 </div>
               </Show>
               <Show when="signed-in">
