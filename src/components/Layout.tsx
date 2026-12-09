@@ -4,12 +4,16 @@ import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const navItems = [
-  { label: "Startseite", path: "/" },
   { label: "Vereine", path: "/vereine" },
   { label: "Veranstaltungen", path: "/veranstaltungen" },
   { label: "Mitmachen", path: "/mitmachen" },
   { label: "Netzwerk Quartier", path: "/netzwerk-quartier" },
   { label: "Barrierefrei", path: "/barrierefrei" },
+];
+
+const footerItems = [
+  { label: "Startseite", path: "/" },
+  ...navItems,
   { label: "Über uns", path: "/ueber-uns" },
 ];
 
@@ -97,7 +101,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div>
             <h4 className="eyebrow text-primary mb-4">Seiten</h4>
             <ul className="space-y-2 text-sm">
-              {navItems.map((item) => (
+              {footerItems.map((item) => (
                 <li key={item.path}>
                   <Link to={item.path} className="text-muted-foreground hover:text-primary transition-colors">
                     {item.label}
