@@ -1,0 +1,22 @@
+{
+  "id": "vdk-ortsverband-besigheim",
+  "name": "Sozialverband VdK Ortsverband Besigheim",
+  "kurzbeschreibung": "Sozialverband mit kompetenter Beratung im Sozialrecht und ehrenamtlicher Anlaufstelle für Mitglieder in Besigheim.",
+  "beschreibung": "Wir beraten kompetent im Sozialrecht. Unsere Kernkompetenz ist die Beratung im Sozialrecht. Kommt es zu einem Streitfall, stehen unsere erfahrenen VdK-Juristen an der Seite jedes Einzelnen und setzen sich für seine Rechte ein. Der Ortsverband Besigheim ist die erste Anlaufstelle vor Ort, vermittelt bei Bedarf den Kontakt zur VdK-Rechtsberatung und organisiert gemeinsam mit den Nachbarverbänden der VdK-Gemeinschaft Besigheim-Neckartal Veranstaltungen und Ausflüge. Einmal im Monat gibt es donnerstags von 15 bis 18 Uhr eine Sprechstunde in Besigheim (Kindergarten, Friedrich-Kollmar-Straße 2), nur nach telefonischer Vereinbarung. Rentenberatungen sowie Widerspruchs- und Klageverfahren finden in Ludwigsburg statt.",
+  "kategorie": "Soziales",
+  "zielgruppe": "VdK-Mitglieder und Menschen mit Fragen zum Sozialrecht",
+  "angebote": [
+    "Beratung im Sozialrecht",
+    "Rentenrecht",
+    "Behindertenrecht",
+    "Krankenversicherung",
+    "Grundsicherung und Sozialhilfe",
+    "Monatliche Sprechstunde in Besigheim",
+    "Veranstaltungen und Ausflüge"
+  ],
+  "ansprechpartner": "Karl Reichert (Vorsitzender)",
+  "email": "ov-besigheim@vdk.de",
+  "telefon": "07143 7208202",
+  "website": "https://bw.vdk.de/vor-ort/ov-besigheim/",
+  "logo": "/vereine/vdk-ortsverband-besigheim.jpg"
+}
